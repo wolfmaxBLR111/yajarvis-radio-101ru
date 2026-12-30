@@ -17,7 +17,7 @@ jobs:
       - name: Install cargo-zigbuild
         run: cargo install cargo-zigbuild --locked
       - name: Run unit tests
-        run: cargo test --locked
+        run: cargo test
       - name: Build ARM64
         run: cargo zigbuild --release --target aarch64-unknown-linux-musl
       - name: Package plugin
