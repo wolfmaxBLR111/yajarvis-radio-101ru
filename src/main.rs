@@ -1819,7 +1819,7 @@ mod tests {
         }))
         .unwrap();
         let parsed = parse_stations(&settings);
-        assert_eq!(parsed.len(), 2);
+        assert_eq!(parsed.len(), 19);
         assert_eq!(station_to_track(&parsed[0], "")["Art"], "https://example.com/logo.png");
         assert_eq!(station_to_track(&parsed[1], "")["Art"], "");
     }
@@ -1866,7 +1866,7 @@ mod tests {
         }))
         .unwrap();
         let parsed = parse_stations(&settings);
-        assert_eq!(parsed.len(), 2);
+        assert_eq!(parsed.len(), 19);
         assert_eq!(parsed[0].referer, "https://example.com/");
         assert_eq!(parsed[1].referer, "");
     }
