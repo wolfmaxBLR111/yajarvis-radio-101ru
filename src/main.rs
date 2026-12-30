@@ -1600,7 +1600,7 @@ impl Plugin for RadioPlugin {
                             return Ok(match self.start_station(station.clone()) {
                                 Ok(()) => json!({
                                     "handled": true,
-                                    "answer": format!("Продолжаю {}.", station.name),
+                                    "answer": "",
                                     "state": self.remote_state()
                                 }),
                                 Err(e) => json!(e),
@@ -1671,7 +1671,7 @@ impl Plugin for RadioPlugin {
                         return Ok(match self.start_station(station.clone()) {
                             Ok(()) => json!({
                                 "handled": true,
-                                "answer": format!("Включаю {}.", station.name),
+                                "answer": "",
                                 "state": self.remote_state()
                             }),
                             Err(e) => json!(e),
