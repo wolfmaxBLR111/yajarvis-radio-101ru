@@ -461,8 +461,10 @@ pub async fn play_stream(
                         }
                         Ok(None) => break,
                         Err(_) => {
-                            eprintln!("radio: stream read timeout");
-                            break;
+                            // A quiet radio stream is not necessarily disconnected.
+                            // Keep the HTTP body stream alive and wait for the next chunk.
+                            eprintln!("radio: stream read timeout; waiting for data");
+                            continue;
                         }
                     }
                 }
