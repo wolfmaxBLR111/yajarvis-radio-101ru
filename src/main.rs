@@ -545,7 +545,8 @@ fn parse_radio_volume(settings: &Map<String, Value>) -> f32 {
         .get("volume")
         .and_then(|v| v.as_f64().or_else(|| v.as_str().and_then(|s| s.trim().parse().ok())))
         .filter(|n| n.is_finite())
-        .map(|n| (n.clamp(0.0, 100.0) / 100.0) as f32)
+        // Perceptual volume curve: 50% gives about 71% signal amplitude.
+        .map(|n| (n.clamp(0.0, 100.0) / 100.0).sqrt() as f32)
         .unwrap_or(1.0)
 }
 
