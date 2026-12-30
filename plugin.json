@@ -1,0 +1,256 @@
+{
+  "id": "radio",
+  "name": "Радио",
+  "version": "0.1.5",
+  "description": "Интернет-радио MP3/AAC/Ogg/FLAC/WAV/HLS с голосовым поиском и автоматическим получением потоков 101.ru",
+  "author": "Shexovtsoff",
+  "homepage": "https://github.com/Shexovtsoff/yajarvis-plugin-radio",
+  "kind": "rust",
+  "main": "plugin",
+  "arch": "arm64",
+  "api": 2,
+  "category": "media",
+  "types": [
+    "music",
+    "tools",
+    "widget"
+  ],
+  "icon": "radio",
+  "min_core": "0.11.3",
+  "reboot_on_update": false,
+  "live_page": true,
+  "provides": [
+    "music",
+    "tools",
+    "commands"
+  ],
+  "permissions": [
+    "music.pcm",
+    "tools",
+    "commands"
+  ],
+  "widgets": [
+    {
+      "id": "stations",
+      "title": "Радио",
+      "description": "Текущая станция, статус эфира и быстрое переключение",
+      "default_size": "sm",
+      "refresh_s": 15
+    }
+  ],
+  "settings": [
+    {
+      "key": "stations",
+      "label": "Радиостанции",
+      "type": "table",
+      "reorder": true,
+      "max_items": 100,
+      "add_label": "Добавить станцию",
+      "hint": "Станции 101.ru получают свежую ссылку автоматически по API перед каждым запуском. Для обычных станций укажите прямой URL.",
+      "columns": [
+        {
+          "key": "name",
+          "label": "Название"
+        },
+        {
+          "key": "url",
+          "label": "Поток"
+        }
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Название станции",
+          "type": "text",
+          "required": true,
+          "hint": "Имя станции в плеере и при озвучке."
+        },
+        {
+          "key": "url",
+          "label": "URL потока",
+          "type": "text",
+          "required": false,
+          "hint": "Для обычных станций — прямая ссылка. Для 101.ru можно оставить пустым и указать ID канала."
+        },
+        {
+          "key": "api_channel",
+          "label": "ID канала 101.ru (необязательно)",
+          "type": "number",
+          "min": 1,
+          "max": 100000,
+          "step": 1,
+          "hint": "Если указан, плагин автоматически получает временный URL потока при включении."
+        },
+        {
+          "key": "icon",
+          "label": "Иконка / обложка (URL, необязательно)",
+          "type": "text",
+          "hint": "Прямая ссылка http:// или https:// на картинку. Хранится только URL, на колонке не скачивается."
+        },
+        {
+          "key": "referer",
+          "label": "Referer (URL сайта, необязательно)",
+          "type": "text",
+          "hint": "Например, https://example.com/ — для потоков, которые отвечают 403/404 без нужного заголовка Referer."
+        },
+        {
+          "key": "genre",
+          "label": "Жанр / описание (необязательно)",
+          "type": "text",
+          "hint": "Помогает ИИ-ассистенту подобрать станцию по настроению."
+        },
+        {
+          "key": "aliases",
+          "label": "Синонимы (необязательно)",
+          "type": "text",
+          "hint": "Альтернативные названия через запятую."
+        }
+      ],
+      "default": [
+        {
+          "name": "Дискотека СССР",
+          "url": "",
+          "api_channel": 144,
+          "genre": "Популярная музыка СССР",
+          "aliases": "советские хиты, музыка СССР, дискотека советских времен"
+        },
+        {
+          "name": "Chillout",
+          "url": "",
+          "api_channel": 24,
+          "genre": "Спокойная электронная музыка, chillout",
+          "aliases": "чилл, чилаут, чиллаут, спокойная музыка"
+        },
+        {
+          "name": "Дискотека 80-х",
+          "url": "",
+          "api_channel": 1,
+          "genre": "Хиты 1980-х",
+          "aliases": "восьмидесятые, хиты 80-х, музыка 80-х"
+        },
+        {
+          "name": "Шансон",
+          "url": "",
+          "api_channel": 50,
+          "genre": "Русский шансон",
+          "aliases": "русский шансон, блатные песни"
+        },
+        {
+          "name": "Deep House Dance",
+          "url": "",
+          "api_channel": 406,
+          "genre": "Танцевальный deep house",
+          "aliases": "дип хаус дэнс, танцевальный дип хаус"
+        },
+        {
+          "name": "Дискотека 90-х",
+          "url": "",
+          "api_channel": 74,
+          "genre": "Хиты 1990-х",
+          "aliases": "девяностые, хиты 90-х, музыка 90-х"
+        },
+        {
+          "name": "Музыка для прогулок",
+          "url": "",
+          "api_channel": 266,
+          "genre": "Музыка для прогулок",
+          "aliases": "музыка для ходьбы, прогулочная музыка"
+        },
+        {
+          "name": "Deep House",
+          "url": "",
+          "api_channel": 173,
+          "genre": "Deep house",
+          "aliases": "дип хаус, глубокий хаус"
+        },
+        {
+          "name": "Trance",
+          "url": "",
+          "api_channel": 19,
+          "genre": "Trance / электронная музыка",
+          "aliases": "транс, трансовая музыка"
+        },
+        {
+          "name": "Russian Dance",
+          "url": "",
+          "api_channel": 17,
+          "genre": "Российская танцевальная музыка",
+          "aliases": "русский дэнс, русская танцевальная, танцевальные русские хиты"
+        },
+        {
+          "name": "Euro Hits",
+          "url": "",
+          "api_channel": 82,
+          "genre": "Европейские поп-хиты",
+          "aliases": "евро хиты, европейские хиты"
+        },
+        {
+          "name": "Progressive House",
+          "url": "",
+          "api_channel": 13,
+          "genre": "Progressive house",
+          "aliases": "прогрессив хаус, прогрессив"
+        },
+        {
+          "name": "Русский рок",
+          "url": "",
+          "api_channel": 42,
+          "genre": "Русский рок",
+          "aliases": "русские рок хиты, рок по русски"
+        },
+        {
+          "name": "Rock Hits",
+          "url": "",
+          "api_channel": 160,
+          "genre": "Рок-хиты",
+          "aliases": "рок хиты, зарубежный рок, мировые рок-хиты"
+        },
+        {
+          "name": "Король и Шут",
+          "url": "",
+          "api_channel": 191,
+          "genre": "Песни Короля и Шута",
+          "aliases": "киш, король и шут, музыка киш"
+        },
+        {
+          "name": "90's Gold",
+          "url": "",
+          "api_channel": 75,
+          "genre": "Золотые хиты 1990-х",
+          "aliases": "девяностые голд, золотые хиты 90-х, 90s gold"
+        },
+        {
+          "name": "Ambient",
+          "url": "",
+          "api_channel": 23,
+          "genre": "Ambient / атмосферная электронная музыка",
+          "aliases": "амбиент, эмбиент, атмосферная музыка"
+        }
+      ]
+    },
+    {
+      "key": "default_station",
+      "label": "Станция по умолчанию",
+      "type": "text",
+      "default": "",
+      "hint": "Запускается по фразе «включи радио» без названия или при автозапуске пустого плеера."
+    },
+    {
+      "key": "volume",
+      "label": "Громкость радио",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "hint": "Дополнительный множитель к общей «Громкости музыки» (0–100%). Позволяет сделать радио тише YouTube."
+    }
+  ],
+  "actions": [
+    {
+      "id": "check-stations",
+      "label": "Проверить список станций"
+    }
+  ]
+}
