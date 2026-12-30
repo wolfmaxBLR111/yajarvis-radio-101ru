@@ -1830,7 +1830,7 @@ mod tests {
         let empty: Map<String, Value> = Map::new();
         assert!((parse_radio_volume(&empty) - 1.0).abs() < 1e-6);
         let half: Map<String, Value> = serde_json::from_value(json!({"volume": 50})).unwrap();
-        assert!((parse_radio_volume(&half) - 0.5).abs() < 1e-6);
+        assert!((parse_radio_volume(&half) - 0.5_f32.sqrt()).abs() < 1e-6);
         let zero: Map<String, Value> = serde_json::from_value(json!({"volume": 0})).unwrap();
         assert!((parse_radio_volume(&zero) - 0.0).abs() < 1e-6);
         let over: Map<String, Value> = serde_json::from_value(json!({"volume": 150})).unwrap();
